@@ -1,0 +1,3 @@
+/* .page-narrow, .form-card, .field-row, .form-actions are defined once in
+   styles/global.css so AddProduct and EditProduct stay visually identical.
+   Only page-specific overrides go here. */

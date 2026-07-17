@@ -1,0 +1,8 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.app-main {
+  min-height: calc(100vh - var(--nav-height));
+}
