@@ -1,6 +1,1 @@
-/* Shares .page-narrow / .form-card / .field-row from styles/global.css
-   so Add and Edit forms stay visually identical. */
-
-.page-narrow .state-panel {
-  margin-top: var(--space-4);
-}
+@import "./AddProduct.css";

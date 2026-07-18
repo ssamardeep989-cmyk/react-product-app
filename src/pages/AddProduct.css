@@ -1,3 +1,167 @@
-/* .page-narrow, .form-card, .field-row, .form-actions are defined once in
-   styles/global.css so AddProduct and EditProduct stay visually identical.
-   Only page-specific overrides go here. */
+.form-page{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px 20px;
+}
+
+.form-card{
+
+    width:100%;
+    max-width:600px;
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:24px;
+
+    padding:40px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+.form-header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+.form-header h1{
+
+    color:white;
+
+    font-size:34px;
+
+    margin-bottom:10px;
+}
+
+.form-header p{
+
+    color:#94a3b8;
+}
+
+.field{
+
+    margin-bottom:22px;
+}
+
+.field label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:white;
+
+    font-weight:500;
+}
+
+.field input{
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.field input:focus{
+
+    outline:none;
+
+    border-color:#3b82f6;
+
+    box-shadow:0 0 0 4px rgba(59,130,246,.15);
+}
+
+.checkbox-field{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin:25px 0;
+
+    color:white;
+}
+
+.checkbox-field input{
+
+    width:18px;
+
+    height:18px;
+
+    accent-color:#2563eb;
+}
+
+.save-btn{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:16px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:white;
+
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+
+    transition:.3s;
+}
+
+.save-btn:hover:not(:disabled){
+
+    transform:translateY(-2px);
+
+    box-shadow:0 15px 30px rgba(59,130,246,.35);
+}
+
+.save-btn:disabled{
+
+    opacity:.7;
+
+    cursor:not-allowed;
+}
+
+@media(max-width:600px){
+
+.form-card{
+
+padding:30px 20px;
+
+}
+
+.form-header h1{
+
+font-size:28px;
+
+}
+
+}

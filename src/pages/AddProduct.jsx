@@ -6,6 +6,8 @@ import "./AddProduct.css";
 function AddProduct() {
   const navigate = useNavigate();
 
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     price: "",
@@ -24,6 +26,8 @@ function AddProduct() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setLoading(true);
+
     try {
       await createProduct(formData);
 
@@ -32,58 +36,74 @@ function AddProduct() {
       navigate("/");
     } catch (error) {
       console.error(error);
-      alert(" Failed to add product");
+      alert("Failed to add product");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="page page-narrow">
-      <div className="page-header">
-        <h1>Add Product</h1>
-      </div>
+    <div className="form-page">
+      <div className="form-card">
 
-      <form className="form-card" onSubmit={handleSubmit}>
-        <div className="field">
-          <label>Product Name</label>
-
-          <input
-            type="text"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
+        <div className="form-header">
+          <h1>Add Product</h1>
+          <p>Create a new product for your inventory.</p>
         </div>
 
-        <div className="field">
-          <label>Price</label>
+        <form onSubmit={handleSubmit}>
 
-          <input
-            type="number"
-            name="price"
-            value={formData.price}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div className="field">
+            <label>Product Name</label>
 
-        <div className="field">
-          <label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter product name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="field">
+            <label>Price</label>
+
+            <input
+              type="number"
+              name="price"
+              placeholder="Enter product price"
+              value={formData.price}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="checkbox-field">
             <input
               type="checkbox"
+              id="stock"
               name="inStock"
               checked={formData.inStock}
               onChange={handleChange}
             />
 
-            {" "}In Stock
-          </label>
-        </div>
+            <label htmlFor="stock">
+              Product is available in stock
+            </label>
+          </div>
 
-        <button className="btn btn-primary" type="submit">
-          Save Product
-        </button>
-      </form>
+          <button
+            className="save-btn"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Saving..." : "Save Product"}
+          </button>
+
+        </form>
+
+      </div>
     </div>
   );
 }

@@ -7,21 +7,28 @@ const API = axios.create({
   },
 });
 
-// Get all products
+// Automatically attach JWT token
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
+
 export const getProducts = () => API.get("/products");
 
-// Get single product by ID
-export const getProductById = (id) => API.get(`/products/${id}`);
+export const getProductById = (id) =>
+  API.get(`/products/${id}`);
 
-// Create new product
-export const createProduct = (productData) =>
-  API.post("/products", productData);
+export const createProduct = (data) =>
+  API.post("/products", data);
 
-// Update product
-export const updateProduct = (id, productData) =>
-  API.put(`/products/${id}`, productData);
+export const updateProduct = (id, data) =>
+  API.put(`/products/${id}`, data);
 
-// Delete product
 export const deleteProduct = (id) =>
   API.delete(`/products/${id}`);
 

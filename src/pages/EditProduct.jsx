@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getProductById, updateProduct } from "../services/api";
+import "./EditProduct.css";
 
 function EditProduct() {
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -23,7 +26,7 @@ function EditProduct() {
           inStock: response.data.data.inStock,
         });
       } catch (error) {
-        console.error("Error fetching product:", error);
+        console.error(error);
       }
     };
 
@@ -42,67 +45,84 @@ function EditProduct() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setLoading(true);
+
     try {
       await updateProduct(id, formData);
 
-      alert(" Product Updated Successfully");
+      alert("Product Updated Successfully");
 
       navigate("/");
     } catch (error) {
-      console.error("Error updating product:", error);
-      alert(" Failed to update product");
+      console.error(error);
+      alert("Failed to update product");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="page page-narrow">
-      <div className="page-header">
-        <h1>✏️ Edit Product</h1>
-      </div>
+    <div className="form-page">
+      <div className="form-card">
 
-      <form className="form-card" onSubmit={handleSubmit}>
-        <div className="field">
-          <label>Product Name</label>
-
-          <input
-            type="text"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
+        <div className="form-header">
+          <h1>Edit Product</h1>
+          <p>Update your product information.</p>
         </div>
 
-        <div className="field">
-          <label>Price</label>
+        <form onSubmit={handleSubmit}>
 
-          <input
-            type="number"
-            name="price"
-            value={formData.price}
-            onChange={handleChange}
-            required
-          />
-        </div>
+          <div className="field">
+            <label>Product Name</label>
 
-        <div className="field">
-          <label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter product name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="field">
+            <label>Price</label>
+
+            <input
+              type="number"
+              name="price"
+              placeholder="Enter product price"
+              value={formData.price}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="checkbox-field">
             <input
               type="checkbox"
+              id="stock"
               name="inStock"
               checked={formData.inStock}
               onChange={handleChange}
-            />{" "}
-            In Stock
-          </label>
-        </div>
+            />
 
-        <div className="form-actions">
-          <button type="submit" className="btn btn-primary">
-            💾 Update Product
+            <label htmlFor="stock">
+              Product is available in stock
+            </label>
+          </div>
+
+          <button
+            className="save-btn"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Updating..." : "Update Product"}
           </button>
-        </div>
-      </form>
+
+        </form>
+
+      </div>
     </div>
   );
 }
