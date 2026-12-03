@@ -1,1 +1,90 @@
+
 @import "./AddProduct.css";
+
+.sf-edit-loading,
+.sf-edit-error {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 30px;
+  color: #0f172a;
+}
+
+.sf-edit-loading > svg {
+  color: #4f46e5;
+}
+
+.sf-edit-loading h3,
+.sf-edit-error h2 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.sf-edit-loading p,
+.sf-edit-error p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.sf-edit-error > svg {
+  color: #dc2626;
+}
+
+.sf-edit-error .sf-submit-btn {
+  margin-top: 12px;
+}
+
+.sf-edit-spinner {
+  animation: sf-edit-spin 1s linear infinite;
+}
+
+@keyframes sf-edit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sf-legacy-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.sf-legacy-notice > svg {
+  flex-shrink: 0;
+  color: #d97706;
+}
+
+.sf-legacy-notice strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.sf-legacy-notice p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-edit-spinner {
+    animation: none;
+  }
+}
